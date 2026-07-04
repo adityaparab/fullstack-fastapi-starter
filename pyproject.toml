@@ -1,5 +1,5 @@
 [project]
-name = "litigation-rag"
+name = "fullstack-fastapi-starter"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"

@@ -1,1 +1,1 @@
-"""litigation-rag backend package."""
+"""fullstack-fastapi-starter backend package."""

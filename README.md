@@ -1,4 +1,4 @@
-# litigation-rag
+# fullstack-fastapi-starter
 
 Full-stack app: a **FastAPI** backend (Python, managed with [uv](https://docs.astral.sh/uv/))
 that serves a **React 19 + Vite** single-page application from `./client`.

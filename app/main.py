@@ -31,7 +31,7 @@ IMMUTABLE_CACHE = "public, max-age=31536000, immutable"
 # picked up immediately instead of being served stale from a browser cache.
 NO_CACHE = "no-cache"
 
-app = FastAPI(title="litigation-rag")
+app = FastAPI(title="fullstack-fastapi-starter")
 
 # Transparently gzip larger responses (JS/CSS bundles, JSON payloads).
 app.add_middleware(GZipMiddleware, minimum_size=1024)
