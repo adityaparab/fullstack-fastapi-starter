@@ -1,0 +1,15 @@
+# Railway service configuration.
+# https://docs.railway.com/reference/config-as-code
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# $PORT is provided by Railway at runtime.
+startCommand = "uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+# Railway polls this until it returns 2xx before routing traffic to the deploy.
+healthcheckPath = "/api/health"
+healthcheckTimeout = 100
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 10

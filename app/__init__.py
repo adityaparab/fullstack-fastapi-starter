@@ -1,0 +1,1 @@
+"""litigation-rag backend package."""
