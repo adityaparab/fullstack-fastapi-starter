@@ -23,11 +23,12 @@ FROM python:3.11-slim AS runtime
 COPY --from=ghcr.io/astral-sh/uv:0.5.9 /uv /uvx /bin/
 
 # Byte-compile installed packages for faster cold starts; copy (don't symlink)
-# so the venv is self-contained inside the image layer.
+# so the venv is self-contained inside the image layer. Put the venv on PATH so
+# `uvicorn` runs directly (no `uv run` resolution at container start).
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     PYTHONUNBUFFERED=1 \
-    PORT=8000
+    PATH="/app/.venv/bin:$PATH"
 
 WORKDIR /app
 
@@ -41,6 +42,7 @@ COPY --from=client /client/dist ./client/dist
 
 EXPOSE 8000
 
-# Railway injects $PORT; shell form expands it. --no-sync skips a redundant
-# dependency resolution at container start.
-CMD uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
+# Railway injects $PORT at runtime; `sh -c` guarantees it is expanded (an exec
+# array would pass the literal string "$PORT" and crash uvicorn). Falls back to
+# 8000 for local `docker run`.
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
